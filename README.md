@@ -4,7 +4,7 @@
 
 * 製作方式：本網站由我與 AI 共同協作，內容與需求由我提供，並以 Git / GitHub 管理版本。
 * 網站預覽：https://mason960919.github.io/my-portfolio/
-* Repo：https://github.com/mason960919/my-portfolio
+* Repo:https://github.com/mason960919-cpu/-.git)
 
 ## 專案結構
 
