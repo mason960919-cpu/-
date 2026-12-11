@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個人簡歷｜Single Page Portfolio</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      display: grid;
+      gap: 28px;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    /* 1. 個人資訊 */
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-soft);
+      flex-shrink: 0;
+    }
+
+    .role {
+      color: var(--primary);
+      font-weight: 600;
+      margin: 4px 0 8px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .contact-chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+      transition: transform 0.2s ease;
+    }
+
+    .contact-chip:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    /* 2. 技能展示：A 版進度條 */
+    .skill-bars {
+      display: grid;
+      gap: 14px;
+    }
+
+    .skill-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      border-radius: 999px;
+    }
+
+    /* 2. 技能展示：B 版標籤雲（預設隱藏，做 B 版分支時可切換顯示） */
+    .tag-cloud {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag-cloud.active {
+      display: flex;
+    }
+
+    .tag {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    /* 3. 經歷時間軸 */
+    .timeline {
+      border-left: 3px solid #dbeafe;
+      margin-left: 8px;
+      padding-left: 22px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .time-badge {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 2px 0;
+    }
+
+    /* 4. 專案作品集卡片 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fcfcfd;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
+    }
+
+    .project-meta {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-bottom: 32px;
+    }
+
+    /* 手機版響應式（< 600px 改為單欄） */
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .contact-list {
+        justify-content: center;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">我的個人簡歷</div>
+      <div class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#skills">技能</a>
+        <a href="#experience">經歷</a>
+        <a href="#projects">作品集</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 個人資訊區塊 -->
+    <section id="about">
+      <div class="profile">
+        <img
+          class="avatar"
+          src="https://placehold.co/200x200/dbeafe/1d4ed8?text=Avatar"
+          alt="個人頭像示意圖"
+        />
+        <div>
+          <h1>王小明（範例姓名）</h1>
+          <p class="role">資訊相關領域學生｜專注於程式基礎、資料整理與網頁實作</p>
+          <p>
+            喜歡透過動手做專案把抽象概念轉化為實際作品，目前持續累積前端開發、版本控制與跨領域專題經驗。
+          </p>
+          <div class="contact-list">
+            <a class="contact-chip" href="mailto:example@email.com">Email: example@email.com</a>
+            <a class="contact-chip" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a class="contact-chip" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能展示區（A 版：進度條） -->
+    <section id="skills">
+      <h2>技能展示</h2>
+      <div class="skill-bars" id="skills-bars">
+        <div>
+          <div class="skill-row-head">
+            <span>HTML / CSS / 響應式排版</span>
+            <span>75%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 75%;"></div></div>
+        </div>
+        <div>
+          <div class="skill-row-head">
+            <span>程式邏輯與基礎開發（Java / 基礎概念）</span>
+            <span>70%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 70%;"></div></div>
+        </div>
+        <div>
+          <div class="skill-row-head">
+            <span>團隊協作、簡報整理與溝通</span>
+            <span>80%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 80%;"></div></div>
+        </div>
+      </div>
+
+      <!-- B 版：標籤雲（可在 feature/skills-tags 分支啟用） -->
+      <div class="tag-cloud" id="skills-tags">
+        <span class="tag">HTML5 & CSS3</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">Git / GitHub</span>
+        <span class="tag">Java 基礎</span>
+        <span class="tag">資料整理與分析</span>
+        <span class="tag">簡報與團隊協作</span>
+      </div>
+    </section>
+
+    <!-- 工作 / 經歷時間軸 -->
+    <section id="experience">
+      <h2>經歷時間軸</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time-badge">大一｜2026 - 至今</div>
+          <div class="timeline-title">課程專題與分組報告協作</div>
+          <p>參與課程實作與分組簡報，負責資料彙整、重點歸納與成果呈現。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">高中時期</div>
+          <div class="timeline-title">社團活動 / 專題製作</div>
+          <p>與同學合作完成專題或活動企劃，培養時間規劃與問題解決能力。</p>
+        </div>
+        <div class="timeline-item">
+          <div class="time-badge">國中時期</div>
+          <div class="timeline-title">基礎學習與自主探索</div>
+          <p>建立規律學習習慣，開始接觸數位工具與資訊相關主題。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 專案作品集展示 -->
+    <section id="projects">
+      <h2>專案作品集</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-meta">角色：前端與版控實作</div>
+            <h3>個人簡歷單頁網站</h3>
+            <p>使用 HTML 與 CSS 建立響應式單頁履歷，搭配 Git 分支、PR、revert 與 GitHub Pages 部署。</p>
+          </div>
+          <a href="#about">查看專案說明</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta">角色：資料整理與總結報告</div>
+            <h3>課程分組專題／報告</h3>
+            <p>針對主題進行資訊蒐集、重點整理與口頭報告，確保內容清楚有條理。</p>
+          </div>
+          <a href="#experience">查看相關經歷</a>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta">角色：獨立實作</div>
+            <h3>課堂練習小工具</h3>
+            <p>透過課堂練習與 AI 輔助理解程式邏輯，完成基礎功能測試與除錯。</p>
+          </div>
+          <a href="#skills">查看使用技能</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 個人簡歷網站｜Deployed with GitHub Pages
+  </footer>
+</body>
+</html>
