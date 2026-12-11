@@ -6,15 +6,15 @@
   <title>于淳全｜個人簡歷</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --border: #e5e7eb;
+      --bg: #f7f3eb;
+      --surface: #fffdf9;
+      --text: #2c2520;
+      --muted: #786d63;
+      --primary: #9a5b32;
+      --primary-soft: #f3e7dc;
+      --border: #e6ddd0;
       --radius: 14px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow: 0 8px 24px rgba(74, 52, 34, 0.06);
     }
 
     * {
@@ -47,7 +47,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 253, 249, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -167,14 +167,14 @@
     .bar-track {
       width: 100%;
       height: 10px;
-      background: #e5e7eb;
+      background: #ece3d5;
       border-radius: 999px;
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      background: linear-gradient(90deg, #9a5b32, #c88a5b);
       border-radius: 999px;
     }
 
@@ -206,7 +206,7 @@
 
     /* 3. 經歷時間軸 */
     .timeline {
-      border-left: 3px solid #dbeafe;
+      border-left: 3px solid var(--primary-soft);
       margin-left: 8px;
       padding-left: 22px;
       display: grid;
@@ -251,7 +251,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
-      background: #fcfcfd;
+      background: #fdfaf5;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -261,7 +261,7 @@
 
     .project-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 12px 24px rgba(154, 91, 50, 0.12);
     }
 
     .project-meta {
@@ -322,7 +322,7 @@
         <img
           class="avatar"
           src="avatar.jpg"
-          onerror="this.onerror=null; this.src='https://placehold.co/200x200/dbeafe/1d4ed8?text=Yu';"
+          onerror="this.onerror=null; this.src='https://placehold.co/200x200/f3e7dc/9a5b32?text=Yu';"
           alt="于淳全個人大頭照"
         />
         <div>
@@ -396,49 +396,4 @@
           <p>練習英文發音、節奏掌握與舞台台風，挑戰跨語言公開演出。</p>
         </div>
         <div class="timeline-item">
-          <div class="time-badge">高一時期</div>
-          <div class="timeline-title">高康盃動跳冠軍</div>
-          <p>參與動跳競賽並拿下冠軍，透過反覆排練與團隊配合完成高能量演出。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 專案作品集展示 -->
-    <section id="projects">
-      <h2>專案作品集</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <div>
-            <div class="project-meta">角色：策略分析與資料整理</div>
-            <h3>廉航銷售策略研究</h3>
-            <p>探討低成本航空（LCC）的票價分級、附加服務收費模式與行銷策略，分析其獲利邏輯與市場定位。</p>
-          </div>
-          <a href="#skills">查看相關技能</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <div class="project-meta">角色：前端實作與 Git 版控</div>
-            <h3>個人簡歷單頁網站</h3>
-            <p>以 HTML、CSS 製作響應式個人簡歷網頁，並結合 Git 分支、PR、revert 與 GitHub Pages 完成部署。</p>
-          </div>
-          <a href="#about">查看個人資訊</a>
-        </article>
-
-        <article class="project-card">
-          <div>
-            <div class="project-meta">角色：程式邏輯練習</div>
-            <h3>Python 基礎練習專案</h3>
-            <p>運用基礎 Python 語法練習資料處理與邏輯運算，建立撰寫與除錯程式的基本功。</p>
-          </div>
-          <a href="#experience">查看學習歷程</a>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 于淳全｜個人簡歷網站
-  </footer>
-</body>
-</html>
+          <div class="
