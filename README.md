@@ -17,7 +17,7 @@ README.md         專案說明、Git 工作流與 A/B 實驗紀錄
 ## 功能重點
 
 * 響應式設計：含 `<meta name="viewport" content="width=device-width, initial-scale=1.0">`，寬度 `< 600px` 時改為單欄。
-* 視覺與互動：採用米色與暖棕主色調，搭配導覽列平滑捲動、聯絡標籤與專案卡片 `hover` 動畫。
+* 視覺與互動：採用米色與暖棕主色調，搭配導覽列平滑捲動、聯絡標籤與專案卡片
 
 ## Git / GitHub 流程紀錄
 
