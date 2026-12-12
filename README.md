@@ -50,3 +50,6 @@ B 版的 PR 保留未合併（或關閉），作為 A/B 實驗的對照紀錄。
 ## 版本回復（git revert）
 
 我在這次作業中使用 `git revert` 回復某個 commit，原因是嘗試修改頁面標題或樣式測試時，發現該變更不符預期或造成顯示問題。因為這個 commit 已經推送到 `main` 分支，所以我不用 `reset` 改寫歷史，而是用 `git revert` 建立一個反向 commit 把它還原，這樣歷史紀錄仍然完整保留，也方便日後追溯這次測試。
+
+
+<!-- revert-demo: temporary test marker -->
