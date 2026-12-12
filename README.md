@@ -26,7 +26,7 @@ README.md         專案說明、Git 工作流與 A/B 實驗紀錄
 | 功能分支 + PR | `feature/...` → `PR #1`（已合併） |
 | A 版（進度條） | `feature/skills-bars` → `PR #2`（已合併） |
 | B 版（標籤雲） | `feature/skills-tags` → `PR #3`（未合併 / 已關閉，保留對照） |
-| 版本回復 | 使用 `git revert`（見下方說明） |
+| 版本回復示範 | `chore/revert-demo` → `PR #4`（已合併） |
 | 部署 | GitHub Pages，來源為 `main` 分支 |
 
 ## A/B 版本實驗：Skills 區塊
@@ -54,6 +54,6 @@ B 版的 PR 保留未合併（或關閉），作為 A/B 實驗的對照紀錄。
 - 測試變更 commit：`6f64c53`
 - Revert commit：`958f993`
 - Revert 分支：`chore/revert-demo`
-- 此分支會透過 PR 合併，讓流程可在 GitHub 上檢視。
+- 此分支透過 `PR #4` 合併，讓流程可在 GitHub 上檢視。
 
 這個示範說明：當變更已經提交並需要撤銷時，可以用新的反向 commit 保留歷史，而不是改寫既有提交紀錄。
