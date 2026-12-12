@@ -47,6 +47,13 @@ README.md         專案說明、Git 工作流與 A/B 實驗紀錄
 
 B 版的 PR 保留未合併（或關閉），作為 A/B 實驗的對照紀錄。
 
-## 版本回復（git revert）
+## 版本回復（Revert commit）
 
-我在這次作業中使用 `git revert` 回復某個 commit，原因是嘗試修改頁面標題或樣式測試時，發現該變更不符預期或造成顯示問題。因為這個 commit 已經推送到 `main` 分支，所以我不用 `reset` 改寫歷史，而是用 `git revert` 建立一個反向 commit 把它還原，這樣歷史紀錄仍然完整保留，也方便日後追溯這次測試。
+為了保留正式網站內容，本次在獨立的 `chore/revert-demo` 分支示範版本回復，不直接回退正式網站的功能。先建立一筆只加入暫時 README 註記的測試 commit，再建立反向 commit，還原該註記。Revert commit 保留在 Git 歷史中，沒有改動網站頁面。
+
+- 測試變更 commit：`6f64c53`
+- Revert commit：`958f993`
+- Revert 分支：`chore/revert-demo`
+- 此分支會透過 PR 合併，讓流程可在 GitHub 上檢視。
+
+這個示範說明：當變更已經提交並需要撤銷時，可以用新的反向 commit 保留歷史，而不是改寫既有提交紀錄。
