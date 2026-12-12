@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="于淳全的個人簡歷，包含個人介紹、技能、經歷與作品集。" />
   <title>于淳全｜個人簡歷</title>
   <style>
     :root {
@@ -17,37 +18,25 @@
       --shadow: 0 8px 24px rgba(74, 52, 34, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
-    a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 253, 249, 0.92);
+      background: rgba(255, 253, 249, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -62,32 +51,15 @@
       gap: 16px;
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a {
-      color: var(--text);
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-      text-decoration: none;
-    }
+    .brand { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: .95rem; }
+    .nav-links a { color: var(--text); transition: color .2s ease; }
+    .nav-links a:hover { color: var(--primary); text-decoration: none; }
 
     main {
       max-width: 960px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 32px 20px 48px;
       display: grid;
       gap: 28px;
     }
@@ -100,6 +72,7 @@
       box-shadow: var(--shadow);
     }
 
+    h1 { font-size: clamp(1.7rem, 4vw, 2.1rem); line-height: 1.3; }
     h2 {
       font-size: 1.35rem;
       margin-bottom: 18px;
@@ -107,146 +80,63 @@
       border-bottom: 2px solid var(--primary-soft);
     }
 
-    /* 1. 個人資訊 */
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
+    .profile { display: flex; align-items: center; gap: 24px; }
     .avatar {
-      width: 112px;
-      height: 112px;
+      width: 128px;
+      height: 128px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--primary-soft);
       flex-shrink: 0;
+      background: var(--primary-soft);
     }
-
-    .role {
-      color: var(--primary);
-      font-weight: 600;
-      margin: 4px 0 8px;
-    }
-
-    .contact-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
-      font-size: 0.92rem;
-    }
-
+    .role { color: var(--primary); font-weight: 600; margin: 5px 0 9px; }
+    .contact-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: .92rem; }
     .contact-chip {
+      display: inline-block;
       background: var(--primary-soft);
       color: var(--primary);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-weight: 500;
-      transition: transform 0.2s ease;
+      font-weight: 600;
+      transition: transform .2s ease;
     }
+    .contact-chip:hover { transform: translateY(-2px); text-decoration: none; }
 
-    .contact-chip:hover {
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-
-    /* 2. 技能展示：A 版進度條 */
-    .skill-bars {
-      display: grid;
-      gap: 14px;
-    }
-
+    .skill-bars { display: grid; gap: 17px; }
     .skill-row-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.95rem;
+      align-items: baseline;
+      gap: 12px;
+      font-size: .95rem;
       margin-bottom: 6px;
     }
+    .bar-track { width: 100%; height: 10px; background: #ece3d5; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #9a5b32, #c88a5b); border-radius: 999px; }
 
-    .bar-track {
-      width: 100%;
-      height: 10px;
-      background: #ece3d5;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #9a5b32, #c88a5b);
-      border-radius: 999px;
-    }
-
-    /* 2. 技能展示：B 版標籤雲 */
-    .tag-cloud {
-      display: none;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .tag-cloud.active {
-      display: flex;
-    }
-
-    .tag {
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .tag:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    /* 3. 經歷時間軸 */
     .timeline {
       border-left: 3px solid var(--primary-soft);
       margin-left: 8px;
       padding-left: 22px;
       display: grid;
-      gap: 20px;
+      gap: 22px;
     }
-
-    .timeline-item {
-      position: relative;
-    }
-
+    .timeline-item { position: relative; }
     .timeline-item::before {
       content: "";
       position: absolute;
       left: -29px;
-      top: 6px;
+      top: 7px;
       width: 11px;
       height: 11px;
       border-radius: 50%;
       background: var(--primary);
     }
+    .time-badge { font-size: .85rem; color: var(--muted); font-weight: 600; }
+    .timeline-title { font-weight: 700; font-size: 1.05rem; margin: 2px 0 3px; }
 
-    .time-badge {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .timeline-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin: 2px 0;
-    }
-
-    /* 4. 專案作品集卡片 */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
+    .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .project-card {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -254,146 +144,139 @@
       background: #fdfaf5;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      gap: 10px;
+      min-width: 0;
+      transition: transform .25s ease, box-shadow .25s ease;
     }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(154, 91, 50, .12); }
+    .project-meta { font-size: .85rem; color: var(--primary); font-weight: 700; }
 
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 24px rgba(154, 91, 50, 0.12);
-    }
+    .contact-note { color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 20px 30px; }
 
-    .project-meta {
-      font-size: 0.85rem;
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding-bottom: 32px;
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 600px) {
-      .nav {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .profile {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .contact-list {
-        justify-content: center;
-      }
-
-      section {
-        padding: 20px;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
+      main { padding: 22px 14px 36px; gap: 18px; }
+      section { padding: 20px; }
+      .profile { flex-direction: column; text-align: center; }
+      .contact-list { justify-content: center; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; }
+      .skill-row-head { font-size: .9rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <nav class="nav">
+    <nav class="nav" aria-label="主要導覽">
       <div class="brand">于淳全｜個人簡歷</div>
       <div class="nav-links">
         <a href="#about">關於我</a>
         <a href="#skills">技能</a>
         <a href="#experience">經歷</a>
         <a href="#projects">作品集</a>
+        <a href="#contact">聯絡我</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- 個人資訊區塊 -->
     <section id="about">
       <div class="profile">
-        <img
-          class="avatar"
-          src="avatar.jpg"
-          onerror="this.onerror=null; this.src='https://placehold.co/200x200/f3e7dc/9a5b32?text=Yu';"
-          alt="于淳全個人大頭照"
-        />
+        <img class="avatar" src="./avatar.jpg" alt="于淳全個人大頭照"
+             onerror="this.onerror=null; this.alt='大頭照載入失敗，請確認 avatar.jpg 已放在 index.html 同一層資料夾';" />
         <div>
           <h1>于淳全</h1>
-          <p class="role">大一學生｜具備基礎 Python、英文溝通與商業策略分析興趣</p>
-          <p>
-            樂於嘗試不同領域的挑戰，無論是運動競賽、團隊表演、英文歌唱或資料與商業策略研究，都希望能從實作中累積經驗並持續進步。
-          </p>
+          <p class="role">輔仁大學大一學生｜基礎 Python｜TOEIC 550</p>
+          <p>樂於嘗試不同領域的挑戰，無論是運動競賽、團隊表演、英文歌唱或資料與商業策略研究，都希望能從實作中累積經驗並持續進步。</p>
           <div class="contact-list">
-            <a class="contact-chip" href="mailto:mason960919@gmail.com">Email: mason960919@gmail.com</a>
+            <a class="contact-chip" href="mailto:mason960919@gmail.com">Email：mason960919@gmail.com</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 技能展示區（A 版：進度條） -->
     <section id="skills">
       <h2>技能展示</h2>
-      <div class="skill-bars" id="skills-bars">
+      <div class="skill-bars">
         <div>
-          <div class="skill-row-head">
-            <span>基礎 Python 程式開發</span>
-            <span>70%</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill" style="width: 70%;"></div></div>
+          <div class="skill-row-head"><span>基礎 Python 程式開發</span><span>70%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
         </div>
         <div>
-          <div class="skill-row-head">
-            <span>英文能力（TOEIC 550 / 英語歌唱實戰）</span>
-            <span>65%</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
+          <div class="skill-row-head"><span>英文能力（TOEIC 550／英語歌唱）</span><span>65%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
         </div>
         <div>
-          <div class="skill-row-head">
-            <span>商業策略研究與團隊協作</span>
-            <span>75%</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill" style="width: 75%;"></div></div>
+          <div class="skill-row-head"><span>商業策略研究與團隊協作</span><span>75%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
         </div>
-      </div>
-
-      <!-- B 版：標籤雲 -->
-      <div class="tag-cloud" id="skills-tags">
-        <span class="tag">基礎 Python</span>
-        <span class="tag">TOEIC 550</span>
-        <span class="tag">廉航銷售策略研究</span>
-        <span class="tag">排球團隊合作</span>
-        <span class="tag">英語歌唱</span>
-        <span class="tag">動跳與舞台表現</span>
       </div>
     </section>
 
-    <!-- 工作 / 經歷時間軸 -->
     <section id="experience">
       <h2>經歷時間軸</h2>
       <div class="timeline">
         <div class="timeline-item">
           <div class="time-badge">大一時期</div>
           <div class="timeline-title">程式基礎學習與實作探索</div>
-          <p>持續學習基礎 Python 與網頁開發、版本控制流程，並累積多益（TOEIC 550）英文能力。</p>
+          <p>持續學習基礎 Python、網頁開發與 Git／GitHub 版本控制流程，並累積 TOEIC 550 英文能力。</p>
         </div>
         <div class="timeline-item">
           <div class="time-badge">高三時期</div>
           <div class="timeline-title">代表學校參加排球青年盃比賽</div>
-          <p>與隊友共同訓練並代表學校出賽，培養高強度比賽下的臨場反應與團隊默契。</p>
+          <p>與隊友共同訓練並代表學校出賽，培養比賽中的臨場反應與團隊默契。</p>
         </div>
         <div class="timeline-item">
           <div class="time-badge">高二時期</div>
           <div class="timeline-title">參加英語歌唱比賽</div>
-          <p>練習英文發音、節奏掌握與舞台台風，挑戰跨語言公開演出。</p>
+          <p>練習英文發音、節奏掌握與舞台表現，挑戰跨語言公開演出。</p>
         </div>
         <div class="timeline-item">
-          <div class="
+          <div class="time-badge">高一時期</div>
+          <div class="timeline-title">高康盃動跳比賽冠軍</div>
+          <p>透過團隊練習與舞台演出，累積合作、表達與臨場應變經驗。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>作品集與成果</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <p class="project-meta">網頁實作</p>
+          <h3>個人簡歷網站</h3>
+          <p>使用 HTML 與 CSS 製作個人簡歷頁面，並透過 Git／GitHub 管理版本及使用 GitHub Pages 部署。</p>
+        </article>
+        <article class="project-card">
+          <p class="project-meta">研究探索</p>
+          <h3>廉航銷售策略研究</h3>
+          <p>對廉價航空的銷售策略與商業模式有興趣，持續累積資料整理與分析經驗。</p>
+        </article>
+        <article class="project-card">
+          <p class="project-meta">競賽成果</p>
+          <h3>高康盃動跳比賽冠軍</h3>
+          <p>以團隊合作完成舞台演出，展現練習成果與團隊默契。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>聯絡我</h2>
+      <p class="contact-note">歡迎透過 Email 與我聯絡。</p>
+      <div class="contact-list">
+        <a class="contact-chip" href="mailto:mason960919@gmail.com">mason960919@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> 于淳全｜個人簡歷</footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
